@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Especial 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: Times, sans-serif;
+        background-color: #f08e93;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .caixa {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #ff4d88;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #sim {
+        background-color: #ff4d88;
+        color: white;
+    }
+
+    #nao {
+        background-color: #ccc;
+        position: absolute;
+    }
+    .carta-container {
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        padding:20px;
+        background:#f8e8d8;
+    }
+
+    .carta {
+        background: #fffaf0;
+        width: 90%;
+        max-width: 700px;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        font-family: 'Dancing Script', cursive;
+        font-size: 22px;
+        color: #5a2a2a;
+        line-height: 1.6;
+        position: relative;
+    }
+
+    .carta::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 2px solid rgba(150, 100, 100, 0.3);
+        border-radius: 10px;
+        pointer-events: none;
+    }
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width:600px){
+    .carta{
+        font-size:20px;
+        padding:25px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="caixa">
+    <h1>Quer namorar comigo? 💕</h1>
+    <button id="sim">Simmmm 😍</button>
+    <button id="nao">N 🤬</button>
+</div>
+
+<script>
+    const botaoNao = document.getElementById("nao");
+    const botaoSim = document.getElementById("sim");
+
+function fugir() {
+    const largura = window.innerWidth - 100;
+    const altura = window.innerHeight - 50;
+
+    const novaPosicaoX = Math.random() * largura;
+    const novaPosicaoY = Math.random() * altura;
+
+    botaoNao.style.left = novaPosicaoX + "px";
+    botaoNao.style.top = novaPosicaoY + "px";
+}
+
+botaoNao.addEventListener("mouseover", fugir);   // computador
+botaoNao.addEventListener("touchstart", fugir);  // celular
+
+    botaoSim.addEventListener("click", function() {
+    document.body.innerHTML = `
+        <div class="carta-container">
+            <div class="carta">
+                Marina,<br><br>
+
+                Ter te conhecido foi a melhor coisa que já poderia ter me acontecido.<br><br>
+
+                Eu nunca imaginei que ia sentir algo minimamente parecido com o que sinto estando contigo.
+                Você me faz querer acordar todos os dias e tentar ser uma pessoa melhor, mais dedicada,
+                mais empática, mais alegre... porque é isso que vejo em você, e você merece alguém assim
+                para te acompanhar.<br><br>
+
+                Não sabe como eu esperei esse momento, de finalmente poder dizer ao mundo
+                que você é minha namorada. Lembra que eu falei:
+                "Eu vou fazer você se apaixonar por mim"? Bom... acho que consegui 😝<br><br>
+
+                Prometo te fazer a mulher mais feliz desse mundo.
+                Agradeço demais a Deus por você me deixar fazer parte da sua vida.<br><br>
+
+                Agora é oficial... Somos namorados ❤️<br><br>
+
+                Eu te amo muito, muito, muito ❤️💘💕💞💓💝💖<br><br>
+
+                <div style="text-align:right; margin-top:30px;">
+                    Com amor,<br>
+                    João Eduardo Damasceno
+                </div>
+            </div>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
